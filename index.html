@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing Card Component</title>
+<style>
+.pricing-card {
+width: 300px;
+margin: 20px auto;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 20px;
+text-align: left;
+border-radius: 8px;
+display: inline-block;
+vertical-align: top;
+}
+
+.pricing-card .title {
+font-size: 22px;
+font-weight: bold;
+margin: 0 0 10px 0;
+}
+
+.pricing-card .price {
+font-size: 18px;
+color: green;
+margin: 10px 0;
+font-weight: bold;
+}
+
+.pricing-card .features {
+list-style: none;
+padding-left: 0;
+margin: 20px 0;
+}
+
+.pricing-card .features li {
+padding: 8px 0;
+border-bottom: 1px solid #eee;
+}
+
+.pricing-card .features li:last-child {
+border-bottom: none;
+}
+
+.pricing-card .btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+cursor: pointer;
+width: 100%;
+border-radius: 4px;
+font-size: 16px;
+transition: background 0.3s ease;
+}
+
+.pricing-card .btn:hover {
+background: darkblue;
+}
+
+.container {
+text-align: center;
+padding: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="pricing-container"></div>
+
+<script>
+// Reusable Pricing Card Component
+function createPricingCard(title, price, features, buttonText = 'Start Trial') {
+return `
+<div class="pricing-card">
+<h2 class="title">${title}</h2>
+<p class="price">${price}</p>
+<ul class="features">
+${features.map(feature => `<li>${feature}</li>`).join('')}
+</ul>
+<button class="btn">${buttonText}</button>
+</div>
+`;
+}
+
+// Example usage
+const plans = [
+{
+title: 'Basic Plan',
+price: '$9.99 /month',
+features: ['1 GB Storage', 'Basic Support', 'All Core Features']
+},
+{
+title: 'Premium Plan',
+price: '$19.99 /month',
+features: ['10 GB Storage', 'Priority Support', 'All Core Features', 'Advanced Analytics']
+},
+{
+title: 'Enterprise Plan',
+price: '$49.99 /month',
+features: ['Unlimited Storage', '24/7 Support', 'All Core Features', 'Advanced Analytics', 'Custom Integrations']
+}
+];
+
+// Render all cards
+const container = document.getElementById('pricing-container');
+plans.forEach(plan => {
+container.innerHTML += createPricingCard(plan.title, plan.price, plan.features);
+});
+</script>
+
+</body>
+</html>
